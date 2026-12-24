@@ -1,26 +1,33 @@
-# Joseph Mezner · Applied AI
+# Applied AI · How much can one operator delegate?
 
-**What should you check before giving an agent more responsibility?**
+I started with a software factory. I wanted one person to be able to assign work to agents, step away and come back to decisions worth making. The hardest part was figuring out when a result deserved trust.
 
-I direct AI-assisted engineering projects and design experiments around the decisions those systems make. My favorite example came from a code reviewer that got the answer right, then left the next reviewer a false explanation.
+**Start with [the software factory](factory.md)** for the architecture, or [run the review demo](review.py) to see how a promising result can still end up on hold.
 
-| Study | Decision | Evidence |
-| --- | --- | --- |
-| [01 · Agent memory](memory.md) | What should a reviewer carry into the next session? | 12 paired reviews and a follow-up with a planted error |
-| [02 · Model economics](routing.md) | When is a smaller model worth using? | 18 scored runs, including 12 matched runs across two models |
-| [03 · Research agents](research.md) | Should a missing fact trigger a retry or a human review? | A property feasibility pilot with two distinct source failures |
+## Five case studies
 
-## Run the examples
+| Question | What I learned |
+| --- | --- |
+| [How do you supervise unattended work?](factory.md) | Four agents reported success while returning empty reports. I changed what counted as completion. |
+| [Can a reviewer trust its own memory?](memory.md) | In a follow-up to 12 reviews, Claude corrected a planted error but saved an unsupported explanation. |
+| [Which tasks need the larger model?](routing.md) | Across six matched runs per model, the lighter option used 71.6% fewer estimated credits. |
+| [Why is evidence missing?](research.md) | Two gaps in a property study required opposite decisions. Reject one source and recover the other. |
+| [Can an assistant learn a writing style safely?](drafts.md) | Separate what a writer tends to say from what the current conversation supports. |
 
-Use Python 3.11 or newer from the repository root. No network, packages, model access or credentials are required.
+## Try a failure case
+
+Python 3.11+ · Standard library only · No accounts, network access or API keys
 
 ```sh
+python review.py
 python examples.py
 python -m unittest -v
 ```
 
-[examples.py](examples.py) demonstrates three checks using synthetic records and published aggregate results. [test_examples.py](test_examples.py) exercises failure cases, including a correct verdict with an unsupported explanation.
+[Review simulation](review.py) · [Failure tests](test_review.py) · [Three smaller checks](examples.py) · [Unit tests](test_examples.py)
 
-## What the examples establish
+The simulation sends a fictional meeting proposal through concurrent checks. Change the proposed start time or remove the evidence and watch the decision change. A passing draft still needs human approval.
 
-These are newly written, AI-assisted teaching examples. They illustrate how I evaluate agent behavior. They do not reproduce private model executions. The case studies use summarized observations and omit identifying details, private code and original records.
+## Scope
+
+I set project goals, directed AI-assisted development and designed evaluations. These studies summarize observations from that work. The public code is a new, AI-assisted teaching implementation with fictional inputs and aggregate results. It does not contain the original systems, model transcripts or customer records.
